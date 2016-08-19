@@ -7,4 +7,7 @@ Serial Peripheral Interface or SPI is a serial communication specification used 
 * Master In Slave Out(MISO)
 * Clock
 * Slave Select(SS)
-For more information on SPI, please visit [wikipedia page] https://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus
+
+For more information on SPI, please visit the [wikipedia page] (https://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus)
+
+###Features of the code

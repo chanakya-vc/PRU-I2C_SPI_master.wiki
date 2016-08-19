@@ -86,20 +86,21 @@ $ echo BB-PRU0SPI > /sys/devices/platform/bone_capemgr/slots
 ```
 + Then mux the pin-headers in pruin and pruout mode:
 ```shell
-config-pin P8_11 pruout
-config-pin P8_12 pruout
-config-pin P9_27 pruin
-config-pin P9_30 pruout
+$ config-pin P8_11 pruout
+$ config-pin P8_12 pruout
+$ config-pin P9_27 pruin
+$ config-pin P9_30 pruout
 ```
 + To load the driver,perform the following steps:
 ```shell
-insmod pru0_spi-subsystem.ko
+$ insmod pru0_spi-subsystem.ko
 ```
 + Check whether a node spidev3.0 is present in /dev
 
 + To load the firmware binary, perform the following steps:
 ```shell
-mv PRU-I2C_SPI_master.out /lib/firmware/am335x-pru0-fw
-rmmod -f pru_rproc
-modprobe pru_rproc
-``` 
+$ mv PRU-I2C_SPI_master.out /lib/firmware/am335x-pru0-fw
+$ rmmod -f pru_rproc
+$ modprobe pru_rproc
+```
++ A spidev node spidev3.0 is available to /dev. Protocol Drivers can write to this node and ask the spi-core to call to call the transfer-one function in the Controller Driver. 

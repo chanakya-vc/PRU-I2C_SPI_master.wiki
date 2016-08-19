@@ -17,4 +17,16 @@ For more information on SPI, please visit the [wikipedia page] (https://en.wikip
 ##Firmware-Driver Interactions
 
 ##Steps to compile the driver and Firmware and load it onto a BeagleBone Black
-For compiling the driver please follow these steps:  
+For compiling the driver please follow these steps:
+
+1. Clone the repository:
+
+`git clone https://github.com/chanakya-vc/PRU-I2C_SPI_master.git`
+
+2. Get the latest cross compiling toolchain:
+
+`$ wget -c https://releases.linaro.org/components/toolchain/binaries/5.3-2016.02/arm-linux-gnueabihf/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabihf.tar.xz`
+
+`$ tar xf gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabihf.tar.xz` 
+
+`$ export CC=`pwd`/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf-`

@@ -19,6 +19,9 @@ For more information on SPI, please visit the [wikipedia page] (https://en.wikip
 
 + As explained in the diagram, the driver first writes the parameters to the shared memory in the PRU-ICSS. The fimrware continuously keeps on polling for these parameters and as soon as the cpol_cpha flag is less than 2, it reads all the parameters i.e active state of CS, MSB or LSB first transfer, values of CPOL and CPHA. Meanwhile the driver parses the tx_buffer and writes value of MOSI to the shared memory 8 bits at a time. After writing the 8 bits, it sets the MOSI flag as 1. This is being polled by the firmware and on reading one, the firmware reads the data to be sent to the slave. After the transaction is complete,  it sets the MISO flag to one and lets the driver know that the MISO data is available. The driver copies this data from the shared memory into the rx_buf and hence, passes the data to the protocol driver. 
 
++ The BeagleBone can be wired up to see the results of the firmware and driver without the need of a slave device(if one just wishes to see waveforms on a oscilloscope). For that the code has to be modified a bit. Currently the parameters are all user defined. So just set the parameters to a fixed value in the code and also set the value of the data you wish to see as equal to the variable mosi_value in the driver's transfer_one function. The P8_11, P8_12, P9_30 are the MOSI, clock lines, and Chip select(it would not be required to wire up the MISO). Waveforms like these could be seen on the screen:(Note here clock frequency is around 10 Mhz. This is so because MISO was disabled in  this case. One will get clock frequency lesser than this.)   
+![](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/19ba2deadfe888cdab6173edebef339e240decdd/cpol_cpha0.png) 
+
   
 
 

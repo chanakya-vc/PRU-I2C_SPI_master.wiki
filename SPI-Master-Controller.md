@@ -15,6 +15,12 @@ For more information on SPI, please visit the [wikipedia page] (https://en.wikip
 5. Transfer speeds of up to 7Mhz
 
 ##Firmware-Driver Interactions
+![SPI-driver-interactions](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/master/SPI_pru3.png)
+
++ As explained in the diagram, the driver first writes the parameters to the shared memory in the PRU-ICSS. The fimrware continuously keeps on polling for these parameters and as soon as the cpol_cpha flag is less than 2, it reads all the parameters i.e active state of CS, MSB or LSB first transfer, values of CPOL and CPHA. Meanwhile the driver parses the tx_buffer and writes value of MOSI to the shared memory 8 bits at a time. After writing the 8 bits, it sets the MOSI flag as 1. This is being polled by the firmware and on reading one, the firmware reads the data to be sent to the slave. After the transaction is complete,  it sets the MISO flag to one and lets the driver know that the MISO data is available. The driver copies this data from the shared memory into the rx_buf and hence, passes the data to the protocol driver. 
+
+  
+
 
 ##Future Goals
 + Multi-Slave Support: This would be done by designing a dtc and providing multiple CS pins via the num-cs parameter. A future goal would be to have the driver read nodes  from a dtc file. I was not able to write such a dtc file due to time constraints of GSOC.

@@ -16,7 +16,7 @@ For more information on SPI, please visit the [wikipedia page] (https://en.wikip
 
 ##Firmware-Driver Interactions
 
-##Future Scope for Improvement
+##Future Goals
 + Multi-Slave Support: This would be done by designing a dtc and providing multiple CS pins via the num-cs parameter. A future goal would be to have the driver read nodes  from a dtc file. I was not able to write such a dtc file due to time constraints of GSOC.
 
 + Shift the entire data transfer mechanism to DMA. Currently it is based on ioread/iowrite which poses serious  limitations to the amount of data that can be transferred from  the driver to the firmware. The maximum data that can be written to the firmware at a given time is 64 bits(limited by iowrite64()). Additional logic has to be coded so as to parse the input buffer and then write to the firmware. For multi byte transfer in one transaction, the driver continuously polls certain memory locations for flags set up by the firmware. After the firmware has successfully bit banged 8 bits of data, the driver again parses the input buffer and sends in the next 8 bits. DMA with its own clock would be more efficient and would not consume so many processor resources. It would allow  the entire buffer to be passed to the firmware and let it parse the buffer.

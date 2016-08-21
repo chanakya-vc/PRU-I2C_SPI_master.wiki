@@ -26,6 +26,6 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 
 + Allow for multi-master support. A function that checks for arbitration between different masters would have to be coded.
 
-+DMA
++ Shift the entire data transfer mechanism to DMA. Currently it is based on ioread/iowrite which poses serious limitations to the amount of data that can be transferred from the driver to the firmware. The maximum data that can be written to the firmware at a given time is 64 bits(limited by iowrite64()). Additional logic has to be coded so as to parse the input buffer and then write to the firmware. For multi byte transfer in one transaction, the driver continuously polls certain memory locations for flags set up by the firmware. After the firmware has successfully bit banged 8 bits of data, the driver again parses the input buffer and sends in the next 8 bits. DMA with its own clock would be more efficient and would not consume so many processor resources. It would allow the entire buffer to be passed to the firmware and let it parse the buffer.
 
-+The code for I2C has not yet been tested for an actual slave device. I hope to accomplish this as soon as possible post GSOC. 
++ The code for I2C has not yet been tested for an actual slave device. I hope to accomplish this as soon as possible post GSOC. 

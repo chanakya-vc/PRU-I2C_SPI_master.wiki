@@ -64,7 +64,7 @@ microseconds. I took a base time of 5 microseconds and accordingly added
 the delay loop.
 
 ##Conclusion
-I would like to thank all my mentors for giving me the opportunity to work on this project. I have learnt a lot in these three months and have really enjoyed doing this project. It's been a wonderful experience being a part of the BeagleBoard Community and learning from all of you. 
+I would like to thank all my mentors for giving me the opportunity to work on this project. I have learnt a lot in these three months and have really enjoyed doing this project. It's been a wonderful experience being a part of the BeagleBoard Community and learning from all of you.
 
 This aim of this project was to provide extra serial interfaces to the BeagleBone without
 the need to buy extra hardware controllers. This project would make it possible to

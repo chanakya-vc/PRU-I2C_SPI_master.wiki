@@ -19,5 +19,13 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 
 
 ##Firmware-Driver Interactions
+ 
+##Future Goals
 
-##Future
++ Implement 10 bit addressing mode. This would allow for more number of slaves being connected on the same bus.
+
++ Allow for multi-master support. A function that checks for arbitration between different masters would have to be coded.
+
++DMA
+
++The code for I2C has not yet been tested for an actual slave device. I hope to accomplish this as soon as possible post GSOC. 

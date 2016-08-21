@@ -119,14 +119,13 @@ $ echo BB-PRU0I2C > /sys/devices/platform/bone_capemgr/slots
 ```shell
 $ insmod pru0_i2c-subsystem.ko
 ```
-+ Each registered I2C adapter gets a number, which is dynamically allocated. Please check as to what number is allocated to PRU0_I2C. 
++ Each registered I2C adapter gets a number, which is dynamically allocated. Please check as to what number is allocated to PRU0_I2C. Also check for platform driver entries in sys/bus/platform
 
 + To load the firmware binary, perform the following steps:
 ```shell
 $ mv PRU-I2C_SPI_master.out /lib/firmware/am335x-pru0-fw
 $ rmmod -f pru_rproc
 $ modprobe pru_rproc
-
-+ Hence now an userspace driver can access this adapter driver through the /dev interface. The module i2c-dev has to be loaded for this. 
- 
 ```
+
++ Hence now an userspace driver can access this adapter through the /dev interface. The module i2c-dev has to be loaded for this. 

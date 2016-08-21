@@ -1,7 +1,8 @@
 # EXPOSING THE PROGRAMMABLE REAL TIME UNIT(PRU) AS A SPI AND I2C MASTER CONTROLLER
 
 + [Introduction] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/wiki/Home/#introduction)
-+ [SPI Master Controller] ()
++ [SPI Master Controller] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/wiki/SPI-Master-Controller#spi-master-controller)
++ [I2C Master Controller] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/wiki/SPI-Master-Controller#i2c-master-controller)
 
 
 ##Introduction

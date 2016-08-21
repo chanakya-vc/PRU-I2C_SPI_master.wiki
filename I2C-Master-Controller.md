@@ -26,6 +26,7 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 
 
 ##Firmware-Driver Interactions
+![i2c-driver-firmware interactions](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/ea4014a728e6c6d20d4ec637ea1859802577c7f2/Pru_i2c_driver.png)
  
 ##Future Goals
 

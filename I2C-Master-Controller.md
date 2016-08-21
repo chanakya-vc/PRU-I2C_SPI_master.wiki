@@ -5,3 +5,7 @@ Inter Integrated Circuit or I2C is serial communication specification that only 
 
 Each transaction on the SDA begins with a start condition and ends with the stop condition. 
 For more information please visit the [wikipedia page](https://en.wikipedia.org/wiki/I%C2%B2C)
+
+##Firmware-Driver Interactions
+
+##Future

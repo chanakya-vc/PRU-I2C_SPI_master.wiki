@@ -1,7 +1,7 @@
 #I2C Master Controller
 Inter Integrated Circuit or I2C is serial communication specification that only uses a two wire bus. It allows for half duplex multi-master multi-slave communication. It's data transfer rate is much slower than SPI and is used for attaching slow peripherals to microprocessors. The two wires required for I2C communication are:
 + Serial Data or SDA
-+ Serial Clock or SCK
++ Serial Clock or SCL
 
 Each transaction on the SDA begins with a start condition and ends with the stop condition. 
 For more information please visit the [wikipedia page](https://en.wikipedia.org/wiki/I%C2%B2C)
@@ -14,22 +14,33 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 + [Article on I2C drivers](http://www.linuxjournal.com/article/7136)
 
 ##Features supported by the Firmware
-+ Firmware supports Master Mode only. An external NPN transistor would have to be used to pull down the SDA and SCK.
++ Firmware supports Master Mode only. An external NPN transistor would have to be used to pull down the SDA and SCL.
 
-+ Firmware implements clock stretching so as to allow slaves to hold down SCK, in case they are unable to to sample at the speed of the master.
++ Firmware implements clock stretching so as to allow slaves to hold down SCL, in case they are unable to to sample at the speed of the master.
 
 + 7 bit addressing mode.
 
 + Multiple Bytes can be transferred. The firmware implements repeated start condition.
 
-+ Firmware also takes care of the delay that is required in transitions of the SDA and SCK, so that the slave can properly register the changes that have occurred in both these lines.
++ Firmware also takes care of the delay that is required in transitions of the SDA and SCL, so that the slave can properly register the changes that have occurred in both these lines.
 
 
 ##Firmware-Driver Interactions
 ![i2c-driver-firmware interactions](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/ea4014a728e6c6d20d4ec637ea1859802577c7f2/Pru_i2c_driver.png)
 
++ As explained by the diagram, the firmware continuously polls for the read_or_write flag. As soon as it is non zero, the firmware then reads the address of the slave. The value of the read-or_write flag tells the firmware whether the user wishes to read or write data from/to the slave. After bit banging the address(and receiving the ack bit), the firmware then bitbangs the read_or_write bit. After this, depending on the operation desired, the firmware either receives the data from the slave and writes it to the memory or bit bangs the data being sent by the driver. In case the firmware receives the data from the slave, it sets the sda_read_flag to 1. This is being polled by the driver and as soon as it reads 1, it reads the input buffer. On the other hand, if the driver has to write data to the slave, it writes the value to the memory and then sets the sda_write_flag to 1. The firmware is continuously polling for this flag and on reading 1, it reads the output buffer and bit bangs the data.
+
++ In case of a multi byte read or write transaction, the driver tells the firmware when to bitbang the stop bit by writing to a flag called stop_bit in the memory.     
+
+
 ![](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/master/Way_to_wire_up_i2c.png)
- 
+
++ As  explained in the diagram above, the sda and scl lines are pulled high by the Voltage source Vcc. To pull sda or scl low, the clear_sda() or clear_scl() function has to be called. This two functions turn on the GPIO pins thus applying a high voltage on the base of the NPN transistors. This switched on the transistors and current flows through them, thus pulling the line low.
+
+![](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/192232f2b91d5932ec0684e7ec00c102a26d0e4f/Way_to_wire_up_i2c_high.png)
+
++ On the other hand, applying no voltage on the base, would turn off the transistor. This would leave the sda and scl line pulled high. This would be accomplished by the set_sda() and set_scl() functions. Hence we can pull down the sda and scl lines and then release them again in order to transmit data.     
+
 ##Future Goals
 
 + Implement 10 bit addressing mode. This would allow for more number of slaves being connected on the same bus.

@@ -5,6 +5,7 @@
 + [I2C Master Controller] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/wiki/I2C-Master-Controller#i2c-master-controller)
 + [Code Source Files] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/tree/master)
 + [Introductory video to my project](https://www.youtube.com/watch?v=fyaebfssmyE)
++ [Final Report](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/master/Report_revised.pdf)
 
 ##Introduction
 This project was aimed to expose the PRU as a SPI and I2C master controller by writing Device Drivers on the side of the ARM side and Firmware code on the PRU side. This would provide extra serial interfaces without additional hardware controllers or wasting valuable CPU cycles in bit-banging. 

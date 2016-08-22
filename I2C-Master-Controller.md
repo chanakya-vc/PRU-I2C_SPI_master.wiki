@@ -123,8 +123,8 @@ $ config-pin P9_30 pruin
 
 + Once the pins are muxed succesfully and  the above mentioned files are on the BBB, first compile and load the dts file:
 ```shell
-$ dtc -O dtb -o BB-PRU0I2C-00A0.dtbo -b 0 -@ BB-PRU0I2C-00A0.dts
 $ sudo su root
+$ dtc -O dtb -o BB-PRU0I2C-00A0.dtbo -b 0 -@ BB-PRU0I2C-00A0.dts
 $ mv BB-PRU0I2C-00A0.dtbo  /lib/firmware
 $ echo BB-PRU0I2C > /sys/devices/platform/bone_capemgr/slots
 ```

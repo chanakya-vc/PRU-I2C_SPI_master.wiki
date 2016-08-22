@@ -7,6 +7,9 @@ Serial Peripheral Interface or SPI is a serial communication specification used 
 
 For more information on SPI, please visit the [wikipedia page] (https://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus)
 
+# Some useful links
+[e-linux page for Writing device drivers] (http://elinux.org/Device_Tree_Usage)
+
 ## Features supported by the Firmware
 1. All four Clock Phases and Polarity
 2. Option of MSB first transfer or LSB  first transfer

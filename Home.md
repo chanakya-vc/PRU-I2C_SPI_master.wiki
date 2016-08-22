@@ -4,7 +4,6 @@
 + [SPI Master Controller] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/wiki/SPI-Master-Controller#spi-master-controller)
 + [I2C Master Controller] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/wiki/I2C-Master-Controller#i2c-master-controller)
 + [Code Source Files] (https://github.com/chanakya-vc/PRU-I2C_SPI_master/tree/master)
-
 + [Introductory video to my project](https://www.youtube.com/watch?v=fyaebfssmyE)
 
 ##Introduction

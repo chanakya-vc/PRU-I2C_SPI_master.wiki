@@ -102,8 +102,8 @@ $ PRU-I2C_SPI_master/SPI/Driver to the BBB.
 
 + Once the above mentioned files are on the BBB, first compile and load the dts file:
 ```shell
-$ dtc -O dtb -o BB-PRU0SPI-00A0.dtbo -b 0 -@ BB-PRU0SPI-00A0.dts
 $ sudo su root
+$ dtc -O dtb -o BB-PRU0SPI-00A0.dtbo -b 0 -@ BB-PRU0SPI-00A0.dts
 $ mv BB-PRU0SPI-00A0.dtbo  /lib/firmware
 $ echo BB-PRU0SPI > /sys/devices/platform/bone_capemgr/slots
 ```

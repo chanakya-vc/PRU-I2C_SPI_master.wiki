@@ -41,7 +41,7 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 
 + On the other hand, applying no voltage on the base, would turn off the transistor. This would leave the sda and scl line pulled high. This would be accomplished by the set_sda() and set_scl() functions. Hence we can pull down the sda and scl lines and then release them again in order to transmit data.     
 
-##Future Goals
+## Future Goals
 
 + Implement 10 bit addressing mode. This would allow for more number of slaves being connected on the same bus.
 

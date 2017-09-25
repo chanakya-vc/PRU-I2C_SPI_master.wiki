@@ -7,7 +7,7 @@
 + [Introductory video to my project](https://www.youtube.com/watch?v=fyaebfssmyE)
 + [Final Report](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/master/Report_revised.pdf)
 
-##Introduction
+## Introduction
 This project was aimed to expose the PRU as a SPI and I2C master controller by writing Device Drivers on the side of the ARM side and Firmware code on the PRU side. This would provide extra serial interfaces without additional hardware controllers or wasting valuable CPU cycles in bit-banging. 
 
 This project was done as a part of Google Summer of Code-2016 under BeagleBoard.org. All the code written is available  free to the public under GPL v2, but is also subject to reproduction of the copyright notices and conditions written on top of the source code files.
@@ -15,7 +15,7 @@ The details of implementation are discussed in subsequent pages.
 
 For more information about the project please visit www.vaibhavchoudhary.com  
 
-##Brief Project Timeline
+## Brief Project Timeline
 + During the initial few weeks, I tried to first write a simple firmware that only
 consisted of MOSI and clock. My aim was to observe the frequency at which this
 firmware worked and also to familiarize myself with the registers and the
@@ -65,7 +65,7 @@ changes are propagated and correctly detected by the slave is 4.7
 microseconds. I took a base time of 5 microseconds and accordingly added
 the delay loop.
 
-##Conclusion
+## Conclusion
 I would like to thank all my mentors for giving me the opportunity to work on this project. I have learnt a lot in these three months and have really enjoyed doing this project. It's been a wonderful experience being a part of the BeagleBoard Community and learning from all of you.
 
 This aim of this project was to provide extra serial interfaces to the BeagleBone without

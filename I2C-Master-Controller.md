@@ -62,32 +62,30 @@ $ export CC=`pwd`/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabihf/bin/arm-linu
 ```
 
 + If you do not have the exact kernel source as the one on your target, please follow the following steps:  
-    1. First find the exact version of the kernel on the host. After logging in to the host type:  
+     1. First find the exact version of the kernel on the host. After logging in to the host type:  
 
-          `$ ssh root@192.168.7.2`  
-          `$ uname -r`     
+               $ ssh root@192.168.7.2  
+               $ uname -r     
        
-    2. After getting the exact kernel number with the revision number, download the version of kernel.For        example if your kernel's version number was 4.4.9-ti-r25, then the command would be:
-       ```shell
-$ wget https://github.com/RobertCNelson/linux-stable-rcn-ee/archive/4.4.9-ti-r25.tar.gz
-$ tar xzvf 4.4.9-ti-r25.tar.gz
-       ```  
+      2. After getting the exact kernel number with the revision number, download the version of kernel.For        example if your kernel's version number was 4.4.9-ti-r25, then the command would be:
+        
+             $ wget https://github.com/RobertCNelson/linux-stable-rcn-ee/archive/4.4.9-ti-r25.tar.gz
+             $ tar xzvf 4.4.9-ti-r25.tar.gz 
+
     3. Copy /proc/config.gz from your BBB to your host. For this you could use scp or could copy this to a folder mounted as a remote file system using sshfs.For copying using sshfs please take a look at this link: [sshfs] (https://www.digitalocean.com/community/tutorials/how-to-use-sshfs-to-mount-remote-file-systems-over-ssh)
 
     4. Once config.gz is on your host, gunzip it, rename it to .config and move it to the kernel source directory:
-       ```shell
-$ mv config.gz /path/to/your/kernel/source/directory
-$ cd /kernel/source/directory
-$ gunzip config.gz
-$ mv config .config
-       ```
-    5. Then cross compile the kernel source. Here -j8 allows for parallel processing to enable faster compilation. Please adjust this option to suit your host machine.  
-
-       ```shell 
-$ make -j8 ARCH=arm LOCALVERSION=-ti-r25 CROSS_COMPILE=path/to/the/cross/compile/toolchain  zimage dtbs
-       ``` 
+       
+               $ mv config.gz /path/to/your/kernel/source/directory
+               $ cd /kernel/source/directory
+               $ gunzip config.gz
+               $ mv config .config
+       
+     5. Then cross compile the kernel source. Here -j8 allows for parallel processing to enable faster compilation. Please adjust this option to suit your host machine.  
+                  $ make -j8 ARCH=arm LOCALVERSION=-ti-r25 CROSS_COMPILE=path/to/the/cross/compile/toolchain  zimage dtbs
+       
 + Download the PRU code generation tools(for x86 machines). This will open up a GUI installer. Please follow instructions and install at a convenient place:  
-```shell
+```bash
 $ wget http://downloads.ti.com/codegen/esd/cgt_public_sw/PRU/2.1.2/ti_cgt_pru_2.1.2_linux_installer_x86.bin  
 $ chmod+x ti_cgt_pru_2.1.2_linux_installer_x86.sh
 $ ./ti_cgt_pru_2.1.2_linux_installer_x86.sh
@@ -95,7 +93,7 @@ $ ./ti_cgt_pru_2.1.2_linux_installer_x86.sh
 
 
 + Clone the repository:  
-```shell
+```bash
 $ git clone https://github.com/chanakya-vc/PRU-I2C_SPI_master.git
 ```
 + Cross Compile the Driver:  

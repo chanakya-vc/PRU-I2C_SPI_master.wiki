@@ -1,4 +1,4 @@
-#I2C Master Controller
+# I2C Master Controller
 Inter Integrated Circuit or I2C is serial communication specification that only uses a two wire bus. It allows for half duplex multi-master multi-slave communication. It's data transfer rate is much slower than SPI and is used for attaching slow peripherals to microprocessors. The two wires required for I2C communication are:
 + Serial Data or SDA
 + Serial Clock or SCL
@@ -13,7 +13,7 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 
 + [Article on I2C drivers](http://www.linuxjournal.com/article/7136)
 
-##Features supported by the Firmware
+## Features supported by the Firmware
 + Firmware supports Master Mode only. An external NPN transistor would have to be used to pull down the SDA and SCL.
 
 + Firmware implements clock stretching so as to allow slaves to hold down SCL, in case they are unable to to sample at the speed of the master.
@@ -25,7 +25,7 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 + Firmware also takes care of the delay that is required in transitions of the SDA and SCL, so that the slave can properly register the changes that have occurred in both these lines.
 
 
-##Firmware-Driver Interactions
+## Firmware-Driver Interactions
 ![i2c-driver-firmware interactions](https://github.com/chanakya-vc/GSOC_DRIVER_IMG/blob/ea4014a728e6c6d20d4ec637ea1859802577c7f2/Pru_i2c_driver.png)
 
 + As explained by the diagram, the firmware continuously polls for the read_or_write flag. As soon as it is non zero, the firmware then reads the address of the slave. The value of the read-or_write flag tells the firmware whether the user wishes to read or write data from/to the slave. After bit banging the address(and receiving the ack bit), the firmware then bitbangs the read_or_write bit. After this, depending on the operation desired, the firmware either receives the data from the slave and writes it to the memory or bit bangs the data being sent by the driver. In case the firmware receives the data from the slave, it sets the sda_read_flag to 1. This is being polled by the driver and as soon as it reads 1, it reads the input buffer. On the other hand, if the driver has to write data to the slave, it writes the value to the memory and then sets the sda_write_flag to 1. The firmware is continuously polling for this flag and on reading 1, it reads the output buffer and bit bangs the data.
@@ -51,7 +51,7 @@ For more information please visit the [wikipedia page](https://en.wikipedia.org/
 
 + The code for I2C has not yet been tested for an actual slave device. I hope to accomplish this as soon as possible post GSOC. 
 
-##Steps to compile the driver and Firmware and load it onto a BeagleBone Black
+## Steps to compile the driver and Firmware and load it onto a BeagleBone Black
 For compiling the driver please follow these steps:
 
 + Get the latest cross compiling toolchain:  
